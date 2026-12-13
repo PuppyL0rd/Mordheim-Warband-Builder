@@ -15,6 +15,6 @@ registerWarband("middenheim", {
     {"id":"youngblood","n":"Youngblood","race":"human","stats":{"M":4,"WS":2,"BS":2,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":6},"kind":"hero","c":15,"max":2,"skills":["combat","strength","speed"]},
     {"id":"warrior","n":"Warrior","race":"human","stats":{"M":4,"WS":3,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"henchman","c":25},
     {"id":"marksman","n":"Marksman","race":"human","stats":{"M":4,"WS":3,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"henchman","c":25,"max":7,"gear":["Mace","Hammer","Axe","Sword","Crossbow","Pistol","Bow","Long bow","Blunderbuss","Handgun","Hunting Rifle","Light armour","Shield","Helmet"],"note":""},
-    {"id":"swordsman","n":"Swordsman","race":"human","stats":{"M":4,"WS":4,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"henchman","c":35,"max":5}
+    {"id":"swordsman","n":"Swordsman","race":"human","stats":{"M":4,"WS":4,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"henchman","startSkills":["Expert Swordsman"],"c":35,"max":5}
   ]
 });
