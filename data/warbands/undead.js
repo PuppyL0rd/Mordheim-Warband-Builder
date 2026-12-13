@@ -15,7 +15,7 @@ registerWarband("undead", {
     {"id":"necromancer","n":"Necromancer","race":"human","stats":{"M":4,"WS":3,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"hero","c":35,"max":1,"startXp":8,"skills":["academic","speed"],"spells":["necromancy"],"note":"Wizard using Necromancy."},
     {"id":"dreg","n":"Dreg","race":"human","stats":{"M":4,"WS":2,"BS":2,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":7},"kind":"hero","c":20,"max":3,"skills":["combat","strength"]},
     {"id":"ghoul","n":"Ghoul","race":"ghoul","stats":{"M":4,"WS":2,"BS":2,"S":3,"T":4,"W":1,"I":3,"A":2,"Ld":5},"kind":"henchman","c":40,"gear":[],"note":"Carries no equipment.","rules":["fear"]},
-    {"id":"direwolf","n":"Dire Wolf","race":"undead","stats":{"M":9,"WS":3,"BS":0,"S":4,"T":3,"W":1,"I":2,"A":1,"Ld":4},"kind":"henchman","c":50,"max":5,"gear":[],"noXp":true,"note":"2 attacks on the charge. Gains no experience.","rules":["fear","cannot-run"]},
-    {"id":"zombie","n":"Zombie","race":"undead","stats":{"M":4,"WS":2,"BS":0,"S":3,"T":3,"W":1,"I":1,"A":1,"Ld":5},"kind":"henchman","c":15,"gear":[],"noXp":true,"note":"Gains no experience.","rules":["fear","cannot-run"]}
+    {"id":"direwolf","n":"Dire Wolf","race":"undead","stats":{"M":9,"WS":3,"BS":0,"S":4,"T":3,"W":1,"I":2,"A":1,"Ld":4},"kind":"henchman","c":50,"max":5,"gear":[],"noXp":true,"note":"2 attacks on the charge. Immune to poison. Gains no experience.","rules":["fear","cannot-run","immune-psychology","no-pain"]},
+    {"id":"zombie","n":"Zombie","race":"undead","stats":{"M":4,"WS":2,"BS":0,"S":3,"T":3,"W":1,"I":1,"A":1,"Ld":5},"kind":"henchman","c":15,"gear":[],"noXp":true,"note":"Immune to poison. Gains no experience.","rules":["fear","cannot-run","immune-psychology","no-pain"]}
   ]
 });
