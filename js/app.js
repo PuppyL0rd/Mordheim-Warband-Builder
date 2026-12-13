@@ -356,7 +356,7 @@ function sheetHTML(){
   const stTable = u => { const c = u && statCalc(u), d = u && def(u);
     const vals = c ? [...STAT_KEYS.map(k=>k==="M"&&d.mLabel ? d.mLabel : c.rows[k].total), c.sv ? c.sv+"+" : ""] : Array(10).fill("");
     const maxes = c ? [...STAT_KEYS.map(k=>c.rows[k].cap==null ? "" : c.rows[k].cap), ""] : Array(10).fill("");
-    return `<table class="st"><tr>${[...STAT_KEYS,"Sv"].map(x=>`<th>${x}</th>`).join("")}</tr><tr class="v">${vals.map(x=>`<td>${x}</td>`).join("")}</tr><tr class="mx">${maxes.map((x,i)=>`<td${i===9?' class="blk"':""}>${x}</td>`).join("")}</tr></table>`; };
+    return `<table class="st"><tr>${[...STAT_KEYS,"Sv"].map(x=>`<th>${x}</th>`).join("")}</tr><tr class="v">${vals.map(x=>`<td><span>${x}</span></td>`).join("")}</tr><tr class="mx">${maxes.map((x,i)=>`<td${i===9?' class="blk"':""}>${x}</td>`).join("")}</tr></table>`; };
   const ck = (label,on) => `<span class="ck${on?" on":""}"></span>${label}`;
   const heroBlk = u => { const d = u && def(u), ks = (d && d.skills) || [], xp = u ? (u.xp||0) : 0;
     const cats = [["Combat","combat"],["Shooting","shooting"],["Academic","academic"],["Strength","strength"],["Speed","speed"]].map(([l,k])=>ck(l,!!u&&ks.includes(k))).join(" ")+" "+ck("Special",!!u&&ks.some(k=>!CORE.includes(k)));
