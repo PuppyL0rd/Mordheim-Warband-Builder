@@ -10,7 +10,9 @@
    This is for RE-USABLE rules only. A one-off rule that's unique to a single weapon or warrior still
    belongs in that entry's own "wd" or "note" field, written out in full, same as before.
 
-   Each entry is {n: name shown, d: description}. */
+   Each entry is {n: name shown, d: description}, plus an optional fx:{"M":-1,...} for rules that always change a stat: the
+   stat box adds it automatically to any unit that lists the rule. (A unit can also carry its own fx:{"A":1}, and a unit or
+   warband can carry discount:{items:[...],pct:50,count:1,label:"..."} for half-price gear.) */
 const SPECIAL_RULES = {
   "fear": {"n":"Fear","d":"Enemies must pass a Leadership test to charge it or to finish a charge move in contact with it (failing means stopping 1 inch away instead). In close combat, a model that doesn't also cause fear or terror is at -1 to its Combat Result against it."},
   "terror": {"n":"Terror","d":"Works like Fear, but a model that fails the test must also flee 2D6 inches instead of just stopping short. Only models that cause terror themselves are unaffected."},
@@ -24,5 +26,5 @@ const SPECIAL_RULES = {
   "no-pain": {"n":"No Pain","d":"Knocked down and stunned results are ignored; a model that would suffer one carries on as if nothing happened."},
   "cannot-run": {"n":"Cannot Run","d":"May move or charge as normal but may never run, even to flee."},
   "misfire": {"n":"Misfire","d":"If a natural 1 is rolled to hit with this weapon, it misfires: roll a D6. On a 1 the weapon is destroyed and unusable for the rest of the battle; on 2-6 nothing happens, but the shot is wasted."},
-  "cumbersome": {"n":"Cumbersome","d":"-1 Movement and -1 Initiative to the model carrying it."}
+  "cumbersome": {"n":"Cumbersome","d":"-1 Movement and -1 Initiative to the model carrying it.","fx":{"M":-1,"I":-1}}
 };

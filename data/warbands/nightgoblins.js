@@ -16,7 +16,7 @@ registerWarband("nightgoblins", {
     {"id":"goblin","n":"Night Goblin","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":5},"kind":"henchman","c":15},
     {"id":"fanatic","n":"Fanatic","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":5},"kind":"henchman","c":20,"max":2,"noXp":true,"gear":["Double-handed weapon","Ball & Chain","Poison Daggers","Mad Cap Mushrooms"],"note":"Addict: needs Mad Cap Mushrooms each game. Strikes first. Never gains experience.","rules":["frenzy"]},
     {"id":"squig","n":"Cave Squig","race":"squig","mLabel":"2D6","stats":{"M":7,"WS":4,"BS":0,"S":4,"T":3,"W":1,"I":4,"A":1,"Ld":5},"kind":"henchman","c":15,"max":5,"maxPer":{"of":["goblin"],"mult":1},"gear":[],"noXp":true,"note":"Must stay within 6 inches of a Night Goblin or goes wild. Never runs or declares charges."},
-    {"id":"troll","n":"Troll","race":"troll","stats":{"M":6,"WS":3,"BS":1,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Fear, stupidity, regenerates on 4+, vomit attack. Upkeep 15 gc after each game."},
+    {"id":"troll","n":"Troll","race":"troll","stats":{"M":6,"WS":3,"BS":1,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Regenerates on 4+, vomit attack. Upkeep 15 gc after each game.","rules":["fear","stupidity"]},
     {"id":"snotlings","n":"Snotling Mob (5)","race":"snotling","stats":{"M":4,"WS":2,"BS":2,"S":2,"T":2,"W":1,"I":3,"A":1,"Ld":4},"kind":"henchman","c":50,"max":1,"gear":[],"noXp":true,"note":"Five Snotlings counted as one model. Replacements cost 10 gc each. 6+ dodge against shooting."}
   ]
 });

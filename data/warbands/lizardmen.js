@@ -19,6 +19,6 @@ registerWarband("lizardmen", {
     {"id":"crest","n":"Skink Great Crest","race":"skink","stats":{"M":6,"WS":3,"BS":3,"S":3,"T":2,"W":1,"I":4,"A":1,"Ld":7},"kind":"hero","c":30,"max":2,"startXp":8,"sv":6,"skills":["shooting","speed","lizard-special"],"opts":"marks"},
     {"id":"skink","n":"Skink Brave","race":"skink","stats":{"M":6,"WS":2,"BS":3,"S":3,"T":2,"W":1,"I":4,"A":1,"Ld":6},"kind":"henchman","c":20,"sv":6,"gear":["Stone Axe","Axe","Spear","Short Bow","Bolas","Javelins","Throwing knives","Blowpipe","Shield","Buckler"]},
     {"id":"saurus","n":"Saurus Brave","race":"saurus","stats":{"M":4,"WS":3,"BS":0,"S":4,"T":4,"W":1,"I":1,"A":2,"Ld":7},"kind":"henchman","c":40,"max":4,"maxPer":{"of":["skink"],"mult":1},"sv":5,"gear":["Stone Axe","Axe","Sword","Spear","Halberd","Double-handed weapon","Shield","Bone Helmet","Light armour"],"note":"Never more Saurus than Skinks."},
-    {"id":"kroxigor","n":"Kroxigor","race":"kroxigor","stats":{"M":6,"WS":3,"BS":0,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":8},"kind":"henchman","c":200,"max":1,"large":true,"sv":4,"gear":[],"noXp":true,"note":"Armed with a halberd. Fear. Gains no experience."}
+    {"id":"kroxigor","n":"Kroxigor","race":"kroxigor","stats":{"M":6,"WS":3,"BS":0,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":8},"kind":"henchman","c":200,"max":1,"large":true,"sv":4,"gear":[],"noXp":true,"note":"Armed with a halberd. Gains no experience.","rules":["fear"]}
   ]
 });

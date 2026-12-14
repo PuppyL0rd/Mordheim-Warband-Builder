@@ -17,6 +17,6 @@ registerWarband("orcmob", {
     {"id":"boy","n":"Orc Boy","race":"orc","stats":{"M":4,"WS":3,"BS":3,"S":3,"T":4,"W":1,"I":2,"A":1,"Ld":7},"kind":"henchman","c":25,"rules":["animosity"]},
     {"id":"goblin","n":"Goblin Warrior","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":5},"kind":"henchman","c":15,"maxPer":{"of":["boss","shaman","bigun","boy"],"mult":2},"gear":["Club","Sword","Spear","Ball & Chain","Short Bow","Shield","Helmet","Squig Prodder","Mad Cap Mushrooms"],"note":"Max two Goblins per Orc (enforced).","rules":["animosity"]},
     {"id":"squig","n":"Cave Squig","race":"squig","mLabel":"2D6","maxPer":{"of":["goblin"],"mult":1},"stats":{"M":7,"WS":4,"BS":0,"S":4,"T":3,"W":1,"I":4,"A":1,"Ld":5},"kind":"henchman","c":15,"max":5,"gear":[],"noXp":true,"note":"Moves 2D6 inches. Must stay within 6 inches of a Goblin; never more Squigs than Goblins (enforced)."},
-    {"id":"troll","n":"Troll","race":"troll","stats":{"M":6,"WS":3,"BS":1,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Fear, stupidity, regenerates on 4+. Upkeep 15 gc after each game."}
+    {"id":"troll","n":"Troll","race":"troll","stats":{"M":6,"WS":3,"BS":1,"S":5,"T":4,"W":3,"I":1,"A":3,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Regenerates on 4+. Upkeep 15 gc after each game.","rules":["fear","stupidity"]}
   ]
 });
