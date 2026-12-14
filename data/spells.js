@@ -188,11 +188,11 @@ const SPELLS = {
     {"n":"Siren's Dreams","d":"Difficulty 7. Enemies within 12 inches take -1 on Leadership tests (Lizardmen and Undead immune)."}
   ]},
   "dark-elf-magic": {"n":"Dark Elf Magic","list":[
-    {"n":"Doombolt","d":"Difficulty 8. Strength 5 bolt, 18 inch range, that leaps to nearby models."},
+    {"n":"Doombolt","d":"Difficulty 9. Strength 5 bolt, 18 inch range, that leaps to nearby models."},
     {"n":"Word of Pain","d":"Difficulty 8. The victim re-rolls all successful attacks and cannot charge without a Leadership test."},
     {"n":"Soul Stealer","d":"Difficulty 9. A close combat hit wounds with no save and heals the caster."},
-    {"n":"Black Blade of Khaine","d":"Difficulty 8. A nearby weapon gains +2 Strength and ignores armour."},
-    {"n":"Deathspasm","d":"Difficulty 9. The closest enemy rolls on the injury chart; the caster is knocked down."},
+    {"n":"Flamesword","d":"Difficulty 8. A friendly model's melee weapon gains +2 Strength and ignores armour saves until the caster's next shooting phase."},
+    {"n":"Deathspasm","d":"Difficulty 10. The closest enemy rolls on the injury chart; the caster is knocked down."},
     {"n":"Witch Flight","d":"Difficulty 7. The caster flies up to 12 inches."}
   ]},
   "forest-goblin-magic": {"n":"Forest Goblin Magic","list":[

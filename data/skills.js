@@ -27,7 +27,18 @@ const SKILLS = {
     {"n":"Arcane Lore","d":"May learn Lesser Magic if he owns a Tome of Magic (not Witch Hunters, Sisters of Sigmar or Warrior-Priests)."},
     {"n":"Wyrdstone Hunter","d":"Re-rolls one die on the exploration chart when searching."},
     {"n":"Warrior Wizard","d":"Spellcasters only: may wear armour and still cast spells."},
-    {"n":"Sorcery","d":"Spellcasters only: +1 to his casting rolls (not Sisters of Sigmar or Warrior-Priests)."}
+    {"n":"Sorcery","d":"Spellcasters only: +1 to his casting rolls (not Sisters of Sigmar or Warrior-Priests)."},
+    {"n": "Scribe", "d": "May prepare a one-use scroll that gives +2 to a casting roll."},
+    {"n": "Mind Focus", "d": "Re-rolls one die in a spell or prayer difficulty roll."},
+    {"n": "Tactician", "d": "After setup the leader may reposition, and his warband advances 12\" instead of 8\"."},
+    {"n": "Hunch", "d": "The leader may place up to three warriors in distant ruined buildings."},
+    {"n": "Magical Aptitude", "d": "May attempt a second spell after passing a Toughness test; failure causes an injury roll."},
+    {"n": "Animal Handling", "d": "Animals use his Leadership within 6\" and ignore stubbornness in contact."},
+    {"n": "Tomb Raider", "d": "Re-rolls one Exploration die in Lustria; replaces Wyrdstone Hunter."},
+    {"n": "Trap Expert", "d": "Detects and disarms traps, and may restore dud or disarmed traps."},
+    {"n": "Driver", "d": "Re-rolls wagon Out of Control results; the second result stands."},
+    {"n": "Strategist", "d": "May voluntarily miss a battle to gain +1 campaign point."},
+    {"n": "Scholar", "d": "Chooses the spell learned, or permanently lowers one spell's difficulty by 1."}
   ]},
   "strength": {"n":"Strength","list":[
     {"n":"Mighty Blow","d":"+1 Strength in close combat (not pistols)."},
@@ -35,7 +46,9 @@ const SKILLS = {
     {"n":"Resilient","d":"-1 Strength on hits against him in close combat (armour save modifiers are unchanged)."},
     {"n":"Fearsome","d":"Causes fear."},
     {"n":"Strongman","d":"May use a double-handed weapon without always striking last."},
-    {"n":"Unstoppable Charge","d":"+1 Weapon Skill when charging."}
+    {"n":"Unstoppable Charge","d":"+1 Weapon Skill when charging."},
+    {"n": "Handyman", "d": "May repair one damaged wagon wheel while stationary and not engaged."},
+    {"n": "Beastmaster", "d": "Takes a Leadership test to take control of one animal in combat."}
   ]},
   "speed": {"n":"Speed","list":[
     {"n":"Leap","d":"May leap D6 inches in addition to his normal move, once per turn, over models and low obstacles or gaps."},
@@ -45,6 +58,17 @@ const SKILLS = {
     {"n":"Jump Up","d":"Ignores knocked down results on the injury chart (except from a helmet save or No Pain)."},
     {"n":"Dodge","d":"Avoids a missile hit on a D6 roll of 5+, rolled before the wound roll."},
     {"n":"Scale Sheer Surfaces","d":"Climbs up or down twice his Movement with no Initiative test."}
+  ]},
+  "cavalry": {"n":"Cavalry","list":[
+    {"n": "Ride", "d": "May ride one specific animal type into combat; learned once per type."},
+    {"n": "Cavalry Commander", "d": "A mounted leader adds 6\" to his Leadership range."},
+    {"n": "Trick Riding", "d": "-1 to be hit by missiles (Initiative test); cannot wear heavy armour."},
+    {"n": "Combat Riding", "d": "One extra S4 attack when charging an unmounted foe."},
+    {"n": "Evade", "d": "Strikes first against dismounted foes; requires Ride."},
+    {"n": "Running Dismount", "d": "Moves the mount's full distance, then dismounts as a diving charge."},
+    {"n": "Athletic Mount", "d": "May mount from within half his move, then run or charge."},
+    {"n": "Horse Archer", "d": "Shoots in any direction while mounted, even running, at -1 to hit; requires Ride."},
+    {"n": "Mounted Combat Master", "d": "A wounded mounted foe gets +1 on its Whoa Boy! roll; requires Ride."}
   ]},
   "special": {"n":"Special","list":[
 
