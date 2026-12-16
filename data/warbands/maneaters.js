@@ -20,6 +20,6 @@ registerWarband("maneaters", {
     {"id":"youngblood","n":"Youngblood","race":"ogre","stats":{"M":6,"WS":2,"BS":2,"S":3,"T":4,"W":2,"I":2,"A":1,"Ld":6},"kind":"hero","c":45,"max":3,"skills":["combat","strength","ogre-special"],"opts":"gnoblars","note":"Causes no fear and is not a large target."},
     {"id":"bull","n":"Bull","race":"ogre","stats":{"M":6,"WS":3,"BS":2,"S":4,"T":4,"W":3,"I":2,"A":3,"Ld":7},"kind":"henchman","c":140,"max":2,"large":true,"opts":"gnoblars","note":"Bull Charge: one +1 to-hit attack that knocks the target down."},
     {"id":"halfgrown","n":"Half-grown","race":"ogre","stats":{"M":6,"WS":3,"BS":2,"S":4,"T":4,"W":2,"I":2,"A":2,"Ld":7},"kind":"henchman","c":85,"opts":"gnoblars"},
-    {"id":"sabretusk","n":"Sabretusk","race":"animal","stats":{"M":8,"WS":4,"BS":0,"S":4,"T":4,"W":2,"I":4,"A":3,"Ld":4},"kind":"henchman","c":125,"max":2,"needs":"guide","gear":[],"noXp":true,"note":"Fear. Uses the Guide's Leadership within 6 inches. Feral Instinct: must pass a Leadership test each turn or the opponent moves it."}
+    {"id":"sabretusk","n":"Sabretusk","race":"animal","stats":{"M":8,"WS":4,"BS":0,"S":4,"T":4,"W":2,"I":4,"A":3,"Ld":4},"kind":"henchman","c":125,"max":2,"needs":"guide","gear":[],"noXp":true,"note":"Uses the Guide's Leadership within 6 inches. Feral Instinct: must pass a Leadership test each turn or the opponent moves it.","rules":["fear"]}
   ]
 });

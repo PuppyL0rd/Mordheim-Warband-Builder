@@ -43,9 +43,10 @@ function calcSv(items){
 }
 function statCalc(u){
   const d = def(u); if(!d.stats) return null;
-  const base = [...u.gear.map(n=>EQ_ITEMS.find(e=>e.n===n)), ...u.skills.map(n=>SKILL_ITEMS.find(e=>e.n===n)), ...(u.opts||[]).map(n=>optGroup(u)&&optGroup(u).list.find(e=>e.n===n)), ...kitItemsOf(u).map(n=>EQ_ITEMS.find(e=>e.n===n)), ...kitChosen(u).filter(o=>o.sv!=null).map(o=>({sv:o.sv})), ...(u.inj||[]).filter(x=>x.fx).map(x=>({fx:x.fx})), ...(d.sv!=null ? [{sv:d.sv}] : [])].filter(Boolean);
+  const base = [...u.gear.map(n=>EQ_ITEMS.find(e=>e.n===n)), ...u.skills.map(n=>SKILL_ITEMS.find(e=>e.n===n)), ...(u.opts||[]).map(n=>optGroup(u)&&optGroup(u).list.find(e=>e.n===n)), ...kitItemsOf(u).map(n=>EQ_ITEMS.find(e=>e.n===n)), ...kitChosen(u).filter(o=>o.sv!=null).map(o=>({sv:o.sv})), ...(u.inj||[]).filter(x=>x.fx).map(x=>({fx:x.fx})), ...(d.sv!=null ? [{sv:d.sv}] : []), ...(d.fx ? [{fx:d.fx}] : []), ...(d.rules||[]).map(k=>SPECIAL_RULES[k]).filter(r=>r&&r.fx)].filter(Boolean);
   const g = styleGroup(u), used = g ? g.list.filter(e=>(u.styles||{})[e.n]) : [];
-  const items = [...base, ...(used.length===1 ? styleItems(used[0]) : [])];
+  const items0 = [...base, ...(used.length===1 ? styleItems(used[0]) : [])];
+  const items = [...items0, ...items0.flatMap(e=>(e.rules||[]).map(k=>SPECIAL_RULES[k]).filter(r=>r&&r.fx))]; /* rules carried by gear (e.g. Cumbersome) change stats too */
   const race = RACES[d.race] || {n:d.race||"",max:{}};
   const rows = {};
   STAT_KEYS.forEach(k=>{
@@ -68,7 +69,7 @@ function statsBox(u,i,d){
     ${row("Base",(k,r)=>k==="M"&&d.mLabel?d.mLabel:r.base)}
     ${canAdv ? row("Advances",(k,r)=>{ const room = r.cap==null ? 99 : Math.max(0,r.cap-r.base-r.mod);
       return stp(`data-i="${i}" data-adv="${k}"`,r.adv,0,Math.max(r.adv,room),k+" advance"); }) : ""}
-    ${row("Gear and skills",(k,r)=>r.mod ? (r.mod>0?"+":"")+r.mod : "")}
+    ${row("Gear, skills, rules",(k,r)=>r.mod ? (r.mod>0?"+":"")+r.mod : "")}
     ${row("Total",(k,r)=>`<b>${k==="M"&&d.mLabel?d.mLabel:r.total}</b>${r.cap!=null&&r.total>r.cap?" over":r.cap!=null&&r.total>=r.cap?" max":""}`,`<b>${c.sv?c.sv+"+":"-"}</b>`)}
     ${row("Race max",(k,r)=>r.cap==null?"":r.cap)}
     </table></div>${c.svs?`<p class="tag">Save by style: ${c.svs.map(x=>esc(x.n)+" "+(x.sv?x.sv+"+":"none")).join(", ")}</p>`:""}</details>`;
@@ -87,7 +88,17 @@ const canHire = d => {
   return (!d.only || d.only.some(x=>ids.includes(x))) && !(d.not||[]).some(x=>ids.includes(x));
 };
 const priceOf = (u,n) => { const d = def(u), o = (d.costs && d.costs[n]) ?? (wb().costs && wb().costs[n]); return o!=null ? o : (EQ_ITEMS.find(e=>e.n===n)?.c||0); };
-const gearCost = u => u.gear.reduce((s,g)=> s + priceOf(u,g), 0);
+/* A unit (or warband) can carry discount:{items:[...],pct:50,count:1,label:"..."} (or a list of them). Each discount takes pct% off the
+   dearest matching items the unit carries (items omitted = any item), up to count items, so "one horse or armour at half price" stays right
+   whichever one is bought. Prices round up in the warband's disfavour never: the amount taken off is rounded down. */
+const discountsOf = u => [].concat(def(u).discount||[], wb().discount||[]);
+const discountOf = u => { const left = u.gear.map(g=>({g,p:priceOf(u,g)})); let total = 0;
+  discountsOf(u).forEach(d=>{ for(let k=0;k<(d.count||1);k++){ let best = -1;
+    left.forEach((x,j)=>{ if(!x.used && (!d.items || d.items.includes(x.g)) && (best<0 || x.p>left[best].p)) best = j; });
+    if(best<0) break; left[best].used = true; total += Math.floor(left[best].p*(d.pct==null?50:d.pct)/100); } });
+  return total; };
+const discountLabel = u => discountsOf(u).map(d=>d.label).filter(Boolean).join(", ");
+const gearCost = u => u.gear.reduce((s,g)=> s + priceOf(u,g), 0) - discountOf(u);
 const optGroup = u => def(u).opts && wb().opts && wb().opts[def(u).opts];
 const optCost = u => { const g = optGroup(u); if(!g) return 0;
   const cs = (u.opts||[]).map(n=>(g.list.find(e=>e.n===n)||{c:0}).c); return cs.length ? cs[0] + (g.dbl ? 2 : 1) * cs.slice(1).reduce((a,b)=>a+b,0) : 0; };
@@ -290,7 +301,7 @@ function render(){
           <label>${d.n} name <input data-i="${i}" data-f="label" value="${esc(u.label||"")}" placeholder="Optional"></label>
           ${d.kind==="henchman" ? `<div class="fld">Group size ${stp(`data-i="${i}" data-f="qty"`,u.qty,1,qtyCap(i),"group size")}</div>` : ""}
         </div>
-        <div><b>${unitCost(u)} gc</b> <span class="tag">${d.kind==="hired"?"hired sword"+(raceName(d)?", "+raceName(d):""):d.kind}${u.qty>1?`, ${u.qty} models`:""}, rating ${unitRating(u)}</span>
+        <div><b>${unitCost(u)} gc</b> <span class="tag">${discountOf(u)?`incl. -${discountOf(u)} gc ${esc(discountLabel(u)||"discount")}, `:""}${d.kind==="hired"?"hired sword"+(raceName(d)?", "+raceName(d):""):d.kind}${u.qty>1?`, ${u.qty} models`:""}, rating ${unitRating(u)}</span>
           <button class="noprint" data-del="${i}" aria-label="Remove ${d.n}">Remove</button></div>
       </header>
       ${d.kind==="hired" ? `${kitGroups(d).length?`<div class="row">${kitSelects(u,i)}</div>`:""}<p class="tag">Kit: ${esc(kitText(u))}</p>${kitProfile(u)?`<p>${kitProfile(u)}</p>`:""}<p class="tag">Hire ${hireText(d)}, upkeep ${upkeepText(d)}. ${d.noXp?"Gains no experience. ":""}Source: ${esc(d.src)}</p>` : gearBox(u,i,d)+setsBox(u,i,d)+optsBox(u,i,d)}
@@ -755,11 +766,11 @@ async function campAct(act,i,arg){
   else if(act==="buy"){ if(!u || !arg || d.kind==="hired") return;
     const item = allowedGear(d).find(e=>e.n===arg); if(!item) return;
     if(u.gear.filter(x=>x===arg).length >= (item.max||1)) return;
-    const cost = priceOf(u,arg)*u.qty;
+    const cost = (()=>{ const was = unitCost(u); u.gear.push(arg); const c = unitCost(u)-was; u.gear.pop(); return c; })();
     if(treasury()<cost && !(await uiConfirm("The treasury has "+treasury()+" gc and this costs "+cost+". Buy anyway?"))) return;
     u.gear = [...u.gear, arg]; clog(unitName(u)+" buys "+arg+" ("+cost+" gc"+(u.qty>1?" for the group":"")+")."); OPEN.add("camp:"+i+":eq"); }
   else if(act==="sell"){ if(!u || !arg) return;
-    const price = priceOf(u,arg)*u.qty, half = Math.floor(price/2);
+    const price = (()=>{ const k = u.gear.indexOf(arg); if(k<0) return 0; const was = unitCost(u), keep = u.gear; u.gear = keep.filter((_,n)=>n!==k); const c = was-unitCost(u); u.gear = keep; return c; })(), half = Math.floor(price/2);
     const pick = await uiChoice("What happens to the "+arg+" carried by "+unitName(u)+"?", [
       {key:"undo",label:"Undo the purchase (refund "+price+" gc)"},{key:"sell",label:"Sell it ("+half+" gc)",primary:true},{key:"drop",label:"Drop it (no refund)"}]);
     if(!pick) return;
@@ -810,6 +821,7 @@ $("campView").addEventListener("change", e=>{ const t = e.target;
 function dataProblems(){
   const bad = [], gradeIds = WB_GRADES.map(g=>g[0]), hGrades = HIRED_GRADES.map(g=>g[0]);
   const itemNames = new Set(EQ_ITEMS.map(e=>e.n)), cats = new Set(Object.keys(EQUIPMENT));
+  Object.entries(SPECIAL_RULES).forEach(([k,r])=>Object.keys(r.fx||{}).forEach(x=>{ if(!["M","WS","BS","S","T","W","I","A","Ld"].includes(x)) bad.push('Special rule "'+k+'": fx names unknown stat "'+x+'".'); }));
   EQ_ITEMS.forEach(e=>(e.rules||[]).forEach(k=>{ if(!SPECIAL_RULES[k]) bad.push('Item "'+e.n+'": unknown special rule "'+k+'".'); }));
   const okGear = n => itemNames.has(n) || cats.has(n);
   const statKeys = ["M","WS","BS","S","T","W","I","A","Ld"];
@@ -829,6 +841,8 @@ function dataProblems(){
       (u.gear||[]).forEach(n=>{ if(!okGear(n)) bad.push(ut+': unknown item "'+n+'" in gear.'); });
       (u.rules||[]).forEach(k=>{ if(!SPECIAL_RULES[k]) bad.push(ut+': unknown special rule "'+k+'".'); });
       (u.skills||[]).forEach(k=>{ if(!SKILLS[k]) bad.push(ut+': unknown skill list "'+k+'".'); });
+      Object.keys(u.fx||{}).forEach(k=>{ if(!statKeys.includes(k)) bad.push(ut+': fx names unknown stat "'+k+'".'); });
+      [].concat(u.discount||[]).forEach(x=>{ (x.items||[]).forEach(n=>{ if(!itemNames.has(n)) bad.push(ut+': discount names unknown item "'+n+'".'); }); if(x.pct!=null && !(x.pct>0 && x.pct<=100)) bad.push(ut+": discount pct must be 1 to 100."); });
       (u.spells||[]).forEach(k=>{ if(!SPELLS[k]) bad.push(ut+': unknown spell list "'+k+'".'); });
       if(u.opts && !(w.opts && w.opts[u.opts])) bad.push(ut+': opts group "'+u.opts+'" is not defined in the warband opts.');
       if(u.needs && !ids.has(u.needs)) bad.push(ut+': needs "'+u.needs+'", which is not a unit in this warband.');

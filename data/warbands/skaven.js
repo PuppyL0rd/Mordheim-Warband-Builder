@@ -16,6 +16,6 @@ registerWarband("skaven", {
     {"id":"nightrunner","n":"Night Runner","race":"skaven","stats":{"M":6,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":4,"A":1,"Ld":4},"kind":"hero","c":20,"max":2,"gear":["Club","Sword","Spear","Sling","Light armour","Shield","Helmet"],"skills":["combat","shooting","skaven-special"]},
     {"id":"verminkin","n":"Verminkin","race":"skaven","stats":{"M":5,"WS":3,"BS":3,"S":3,"T":3,"W":1,"I":4,"A":1,"Ld":5},"kind":"henchman","c":20,"gear":["Club","Sword","Spear","Sling","Light armour","Shield","Helmet"]},
     {"id":"giantrat","n":"Giant Rat","race":"skaven","stats":{"M":6,"WS":2,"BS":0,"S":3,"T":3,"W":1,"I":4,"A":1,"Ld":4},"kind":"henchman","c":15,"gear":[],"noXp":true,"note":"Animal: no weapons, armour or experience."},
-    {"id":"skratogre","n":"Rat Ogre","race":"skaven","stats":{"M":6,"WS":3,"BS":3,"S":5,"T":5,"W":3,"I":4,"A":3,"Ld":4},"kind":"henchman","c":210,"max":1,"large":true,"gear":[],"noXp":true,"note":"Fear. Stupid unless a Skaven hero is within 6 inches. Gains no experience."}
+    {"id":"skratogre","n":"Rat Ogre","race":"skaven","stats":{"M":6,"WS":3,"BS":3,"S":5,"T":5,"W":3,"I":4,"A":3,"Ld":4},"kind":"henchman","c":210,"max":1,"large":true,"gear":[],"noXp":true,"note":"Not stupid while a Skaven hero is within 6 inches. Gains no experience.","rules":["fear","stupidity"]}
   ]
 });

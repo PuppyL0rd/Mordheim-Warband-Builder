@@ -17,6 +17,6 @@ registerWarband("forestgoblins", {
     {"id":"goblin","n":"Forest Goblin","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":6},"kind":"henchman","c":15,"gear":["Sword","Spear","Blowpipe","Throwing Weapons","Bow","Shield"],"rules":["animosity"]},
     {"id":"redtoof","n":"Red Toof Goblin","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":6},"kind":"henchman","c":25,"max":5,"gear":["Sword","Spear","Blowpipe","Throwing Weapons","Bow","Shield"],"note":"Berserkers. Subject to animosity unless they start the turn within charge range of an enemy.","rules":["frenzy"]},
     {"id":"slugga","n":"Slugga","race":"goblin","stats":{"M":4,"WS":2,"BS":3,"S":3,"T":3,"W":1,"I":3,"A":1,"Ld":6},"kind":"henchman","c":20,"max":5,"gear":["Sword","Spear","Blowpipe","Throwing Weapons","Bow","Shield"],"note":"May throw thrown weapons up to three times.","rules":["animosity"]},
-    {"id":"spider","n":"Gigantic Spider","race":"spider","stats":{"M":6,"WS":3,"BS":0,"S":5,"T":5,"W":3,"I":4,"A":2,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Fear. Poisonous. Stupid unless ridden by the Chieftain."}
+    {"id":"spider","n":"Gigantic Spider","race":"spider","stats":{"M":6,"WS":3,"BS":0,"S":5,"T":5,"W":3,"I":4,"A":2,"Ld":4},"kind":"henchman","c":200,"max":1,"large":true,"gear":[],"noXp":true,"note":"Poisonous. Not stupid while ridden by the Chieftain.","rules":["fear","stupidity"]}
   ]
 });

@@ -19,6 +19,6 @@ registerWarband("moulder", {
     {"id":"clanrat","n":"Clanrat","race":"skaven","stats":{"M":5,"WS":3,"BS":3,"S":3,"T":3,"W":1,"I":4,"A":1,"Ld":5},"kind":"henchman","c":20,"max":5,"gear":["Club","Sword","Spear","Sling","Light armour","Shield","Helmet"]},
     {"id":"giantrat","n":"Giant Rat","race":"skaven","stats":{"M":6,"WS":2,"BS":0,"S":3,"T":3,"W":1,"I":4,"A":1,"Ld":4},"kind":"henchman","c":15,"gear":[],"noXp":true,"note":"Animal: no weapons, armour or experience."},
     {"id":"wolfrat","n":"Wolf Rat","race":"skaven","stats":{"M":9,"WS":3,"BS":0,"S":4,"T":3,"W":1,"I":4,"A":1,"Ld":4},"kind":"henchman","c":30,"max":3,"gear":[],"noXp":true,"note":"Poisoned Attack: Strength 4 with no armour save modifier."},
-    {"id":"ratogre","n":"Rat Ogre","race":"skaven","stats":{"M":6,"WS":3,"BS":3,"S":5,"T":5,"W":3,"I":4,"A":3,"Ld":4},"kind":"henchman","c":200,"max":2,"large":true,"gear":[],"noXp":true,"opts":"mutation","note":"Fear; stupid unless a Moulder hero is within 6 inches. Each must buy a mutation. Bought one at a time, never as a group."}
+    {"id":"ratogre","n":"Rat Ogre","race":"skaven","stats":{"M":6,"WS":3,"BS":3,"S":5,"T":5,"W":3,"I":4,"A":3,"Ld":4},"kind":"henchman","c":200,"max":2,"large":true,"gear":[],"noXp":true,"opts":"mutation","note":"Not stupid while a Moulder hero is within 6 inches. Each must buy a mutation. Bought one at a time, never as a group.","rules":["fear","stupidity"]}
   ]
 });
